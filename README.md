@@ -10,7 +10,7 @@ paper-trading bot for make.fun's `solana-bars-1h` template (`bars-forward-72h`, 
 
 ## Strategy
 
-- **Early exposure:** without warm-up bars, bar 0 deploys a 44% probe (4 × 11% across WETH, SOL,
+- **Early exposure:** without warm-up bars, bar 0 deploys a 12% probe (4 × 3% across WETH, SOL,
   WIF, POPCAT), then hands over to momentum-selected leaders from bar 4. With warm-up history the
   full signal engine runs from the first tradable bar.
 - **Signals (close-only, scale-free):** multi-horizon momentum (3/6/12/24h), fast/slow EMA trend

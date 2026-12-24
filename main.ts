@@ -9,7 +9,7 @@
 //    in an opening selloff.
 //    - If warm-up bars provide >= 4 closes before trading opens, the full momentum/trend engine
 //      runs immediately on the first tradable bar.
-//    - Without warm-up, bar 0 deploys a balanced 44% initial probe (4 x 11%) across two liquid
+//    - Without warm-up, bar 0 deploys a balanced 12% initial probe (4 x 3%) across two liquid
 //      majors and two higher-beta assets (WETH, SOL, WIF, POPCAT), then cleanly transitions to
 //      momentum-selected leaders at bar 4 (without giving the bar-0 probe an incumbency bonus).
 //
@@ -95,12 +95,12 @@ const CASH_KEEP_BPS = 50; // retain 0.5% of settled cash as rounding buffer
 /** Initial bar-0 probe when no warm-up history is supplied (2 majors + 2 liquid alts). */
 const PROBE_PREFERENCE = ['WETH', 'SOL', 'WIF', 'POPCAT'] as const;
 const PROBE_SLOTS = 4;
-const PROBE_WEIGHT_EACH = 0.11; // 4 x 11% = 44% initial exposure for first 4 bars
+const PROBE_WEIGHT_EACH = 0.03; // 4 x 3% = 12% initial exposure for first 4 bars (lead-tuned: 44% probe lost ~1pp in dev downtrend)
 
 /** Entry, hysteresis, hold, and deadband thresholds. */
-const MIN_BUY_MOM_FLOOR = 0.005; // >= 50 bps minimum blended momentum
+const MIN_BUY_MOM_FLOOR = 0.015; // >= 150 bps minimum blended momentum (lead-tuned stricter entry)
 const MIN_BUY_MOM_VOL_MULT = 0.70; // volatility-scaled entry hurdle
-const MIN_BUY_SCORE = 0.24; // minimum composite score for fresh entry
+const MIN_BUY_SCORE = 0.45; // minimum composite score for fresh entry
 const KEEP_SCORE_MULT = 1.22; // proportional hysteresis: avoids noise churn without locking in laggards
 const KEEP_SCORE_ADD = 0.22; // additive hysteresis floor
 const MIN_HOLD_ROTATE = 6; // minimum bars held before pure relative-rank rotation out
